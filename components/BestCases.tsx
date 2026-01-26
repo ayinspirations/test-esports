@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
@@ -26,7 +27,6 @@ const CaseCard: React.FC<CaseProps> = ({ title, client, video, size, category, d
       transition={{ duration: 1, delay, ease: [0.16, 1, 0.3, 1] }}
       className={`relative group overflow-hidden rounded-[2.5rem] bg-slate-900 cursor-pointer ${sizeClasses[size]}`}
     >
-      {/* Background Video - Autoplay, Muted, Loop */}
       <video
         autoPlay
         muted
@@ -37,18 +37,12 @@ const CaseCard: React.FC<CaseProps> = ({ title, client, video, size, category, d
         <source src={video} type="video/mp4" />
       </video>
       
-      {/* Overlays for readability and style */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/20 to-transparent opacity-80 transition-opacity group-hover:opacity-90" />
       <div className="absolute inset-0 bg-emerald-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
 
-      {/* Content Layer */}
       <div className="absolute inset-0 p-8 md:p-12 flex flex-col justify-between z-10">
         <div className="flex justify-between items-start">
-          <motion.div 
-            initial={{ opacity: 0, x: -10 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            className="px-4 py-1.5 bg-white/10 backdrop-blur-xl rounded-full border border-white/20 text-[10px] font-black uppercase tracking-[0.2em] text-white"
-          >
+          <motion.div className="px-4 py-1.5 bg-white/10 backdrop-blur-xl rounded-full border border-white/20 text-[10px] font-black uppercase tracking-[0.2em] text-white">
             {category}
           </motion.div>
           <div className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-all transform translate-y-2 group-hover:translate-y-0 duration-500">
@@ -78,7 +72,7 @@ export const BestCases: React.FC = () => {
     {
       client: "AMD",
       title: "Gaming Arena @Gamescom",
-      video: "https://assets.mixkit.co/videos/preview/mixkit-gaming-competition-at-an-arena-41484-large.mp4",
+      video: "/videos/cases/case-1.mp4",
       size: "large",
       category: "Event Production",
       delay: 0.1
@@ -86,7 +80,7 @@ export const BestCases: React.FC = () => {
     {
       client: "Logitech G",
       title: "Masters of Speed Night",
-      video: "https://assets.mixkit.co/videos/preview/mixkit-car-racing-simulator-game-41483-large.mp4",
+      video: "/videos/cases/case-2.mp4",
       size: "medium",
       category: "Activation",
       delay: 0.2
@@ -94,7 +88,7 @@ export const BestCases: React.FC = () => {
     {
       client: "Intel",
       title: "Extreme Masters Booth",
-      video: "https://assets.mixkit.co/videos/preview/mixkit-people-celebrating-at-a-concert-with-lights-41517-large.mp4",
+      video: "/videos/cases/case-3.mp4",
       size: "small",
       category: "Tech Setup",
       delay: 0.3
@@ -102,7 +96,7 @@ export const BestCases: React.FC = () => {
     {
       client: "Razer",
       title: "Live Broadcast Studio",
-      video: "https://assets.mixkit.co/videos/preview/mixkit-broadcast-studio-with-multiple-screens-41525-large.mp4",
+      video: "/videos/cases/case-4.mp4",
       size: "small",
       category: "Live Content",
       delay: 0.4
@@ -128,12 +122,10 @@ export const BestCases: React.FC = () => {
           </div>
         </div>
 
-        {/* Bento Grid Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-3 gap-6 md:gap-8 h-auto lg:min-h-[120vh]">
-          <CaseCard {...cases[0]} />
-          <CaseCard {...cases[1]} />
-          <CaseCard {...cases[2]} />
-          <CaseCard {...cases[3]} />
+          {cases.map((c, i) => (
+             <CaseCard key={i} {...c} />
+          ))}
         </div>
 
         <div className="mt-20 flex justify-center">
