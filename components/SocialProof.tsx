@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { motion } from 'framer-motion';
 
@@ -32,15 +33,15 @@ export const SocialProof: React.FC = () => {
         }
       `}</style>
 
-      {/* Headline Section - Reduzierter Abstand nach unten für kompaktere Banner-Optik */}
-      <div className="pb-10 md:pb-14 lg:pb-16 px-6">
+      {/* Headline Section - Updated padding to match Gap B */}
+      <div className="pb-16 md:pb-24 px-6">
         <div className="max-w-5xl mx-auto text-center">
           <motion.h2 
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-            className="text-3xl md:text-5xl lg:text-[56px] font-bold text-slate-900 leading-[1.1] tracking-tighter max-w-4xl mx-auto"
+            className="text-2xl md:text-4xl font-black text-slate-900 leading-none tracking-tighter opacity-80 uppercase"
           >
             brands we helped leveling up
           </motion.h2>
@@ -49,16 +50,16 @@ export const SocialProof: React.FC = () => {
 
       {/* Infinite Logo Band */}
       <div className="relative flex overflow-hidden group py-0">
-        <div className="animate-marquee-scroll flex items-center gap-20 md:gap-40 lg:gap-56 whitespace-nowrap min-w-max px-20 py-4">
+        <div className="animate-marquee-scroll flex items-center gap-16 md:gap-32 lg:gap-40 whitespace-nowrap min-w-max px-20 py-4">
           {marqueeLogos.map((logo, i) => (
             <div 
               key={`${logo.name}-${i}`} 
-              className="flex items-center justify-center grayscale opacity-25 hover:grayscale-0 hover:opacity-100 transition-all duration-700 cursor-pointer"
+              className="flex items-center justify-center grayscale opacity-20 hover:grayscale-0 hover:opacity-100 transition-all duration-700 cursor-pointer"
             >
               <img 
                 src={logo.url} 
                 alt={logo.name} 
-                className="h-6 md:h-12 lg:h-14 w-auto object-contain max-w-[120px] md:max-w-[200px]"
+                className="h-6 md:h-10 lg:h-12 w-auto object-contain max-w-[100px] md:max-w-[180px]"
                 loading="lazy"
               />
             </div>

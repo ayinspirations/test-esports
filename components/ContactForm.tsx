@@ -1,51 +1,59 @@
 
-import React, { useState } from 'react';
-import { Send, Loader2 } from 'lucide-react';
+import React from 'react';
+import { HubSpotForm } from './HubSpotForm';
 
 export const ContactForm: React.FC = () => {
-  const [loading, setLoading] = useState(false);
-  const [sent, setSent] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-    setTimeout(() => { setLoading(false); setSent(true); }, 1500);
-  };
-
   return (
-    <div className="w-full flex items-center justify-center p-2 md:p-3 lg:p-4" id="contact">
-      <section className="w-full py-16 md:py-24 glass rounded-[2.5rem] md:rounded-[3.2rem] border border-[#d1dbd2] shadow-[0_40px_100px_-20px_rgba(0,0,0,0.1)] overflow-hidden bg-white/90 relative">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+    <div className="w-full flex items-center justify-center px-4 sm:px-6 md:px-14" id="contact">
+      <section className="w-full max-w-5xl mx-auto py-12 md:py-20 relative">
+        <div className="relative z-10">
+          {/* Headline and Subtext stay on the light canvas */}
           <div className="text-center mb-12 md:mb-16">
-            <h2 className="text-4xl md:text-7xl font-black mb-6 tracking-tighter text-slate-900">Lass uns sprechen.</h2>
-            <p className="text-slate-500 text-lg md:text-xl font-medium max-w-2xl mx-auto tracking-tight">Wir helfen Ihnen, Zielgruppen zu aktivieren und Ihre Marke erlebbar zu machen.</p>
+            <h2 className="text-5xl md:text-8xl font-black mb-6 tracking-tighter text-slate-900 uppercase">
+              Lass uns sprechen.
+            </h2>
+            <p className="text-slate-600 text-lg md:text-2xl font-bold max-w-2xl mx-auto tracking-tight leading-tight">
+              Wir helfen Ihnen, Zielgruppen zu aktivieren und Ihre Marke erlebbar zu machen.
+            </p>
           </div>
-          <div className="glass rounded-[2.5rem] md:rounded-[3rem] p-6 sm:p-10 md:p-16 border-black/5 shadow-inner bg-slate-50/50">
-            {sent ? (
-              <div className="text-center py-12">
-                <div className="w-20 h-20 bg-emerald-500 rounded-full flex items-center justify-center mx-auto mb-8 shadow-xl shadow-emerald-500/30">
-                  <Send className="w-10 h-10 text-white" />
-                </div>
-                <h3 className="text-3xl font-black mb-3 text-slate-900 tracking-tighter">Anfrage gesendet!</h3>
-                <p className="text-slate-500 font-medium text-lg">Wir melden uns innerhalb von 24 Stunden.</p>
-                <button onClick={() => setSent(false)} className="mt-10 text-emerald-600 font-black hover:underline text-lg tracking-tighter">Nachricht senden</button>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-6 md:space-y-8">
-                <div className="grid md:grid-cols-2 gap-6 md:gap-8">
-                  <input required placeholder="Name" className="w-full bg-white border border-black/5 rounded-2xl px-6 md:px-8 py-4 md:py-5 focus:outline-none focus:border-emerald-500/30 transition-all font-medium tracking-tight" />
-                  <input required placeholder="Unternehmen" className="w-full bg-white border border-black/5 rounded-2xl px-6 md:px-8 py-4 md:py-5 focus:outline-none focus:border-emerald-500/30 transition-all font-medium tracking-tight" />
-                </div>
-                <div className="grid md:grid-cols-2 gap-6 md:gap-8">
-                  <input required type="email" placeholder="E-Mail" className="w-full bg-white border border-black/5 rounded-2xl px-6 md:px-8 py-4 md:py-5 focus:outline-none focus:border-emerald-500/30 transition-all font-medium tracking-tight" />
-                  <input placeholder="Telefon" className="w-full bg-white border border-black/5 rounded-2xl px-6 md:px-8 py-4 md:py-5 focus:outline-none focus:border-emerald-500/30 transition-all font-medium tracking-tight" />
-                </div>
-                <textarea required rows={5} placeholder="Wie können wir helfen?" className="w-full bg-white border border-black/5 rounded-2xl px-6 md:px-8 py-4 md:py-5 focus:outline-none focus:border-emerald-500/30 transition-all font-medium resize-none tracking-tight" />
-                <button disabled={loading} type="submit" className="w-full bg-slate-900 hover:bg-black disabled:bg-slate-700 text-white font-black py-5 md:py-6 rounded-2xl flex items-center justify-center gap-3 transition-all active:scale-95 shadow-2xl tracking-tighter text-lg md:text-xl">
-                  {loading ? <Loader2 className="w-7 h-7 animate-spin" /> : <>Anfrage senden <Send className="w-6 h-6" /></>}
-                </button>
-              </form>
-            )}
+          
+          {/* The Contact Form Container with Hero Background */}
+          <div className="relative rounded-[3rem] overflow-hidden shadow-2xl bg-[#020617] border border-white/10 min-h-[600px]">
+            {/* Hero Background Elements inside the Form Box */}
+            <div className="absolute inset-0 z-0 pointer-events-none">
+              <div className="absolute inset-0 bg-[#020617]" />
+              
+              {/* Color Blobs */}
+              <div 
+                className="absolute -top-[10%] -left-[5%] w-[80%] h-[80%] opacity-40"
+                style={{
+                  background: 'radial-gradient(circle at 20% 20%, #00818d 0%, transparent 70%)',
+                  filter: 'blur(40px)'
+                }}
+              />
+              
+              {/* Grid/Line Pattern */}
+              <div 
+                className="absolute top-0 right-0 w-full h-full opacity-30"
+                style={{
+                  backgroundImage: `repeating-linear-gradient(115deg, transparent, transparent 38px, rgba(20, 184, 166, 0.4) 38px, rgba(20, 184, 166, 0.4) 39.5px)`,
+                  maskImage: 'linear-gradient(to bottom, transparent 0%, black 100%), linear-gradient(to left, black 0%, transparent 100%)',
+                  WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 100%), linear-gradient(to left, black 0%, transparent 100%)',
+                  maskComposite: 'intersect',
+                  WebkitMaskComposite: 'source-in'
+                }}
+              />
+
+              {/* Video Background Layer */}
+              <video autoPlay muted loop playsInline className="absolute inset-0 w-full h-full object-cover opacity-[0.08] mix-blend-overlay">
+                <source src="/videos/hero-bg.mp4" type="video/mp4" />
+              </video>
+            </div>
+
+            {/* Form Content */}
+            <div className="relative z-10 p-8 sm:p-12 md:p-20">
+              <HubSpotForm />
+            </div>
           </div>
         </div>
       </section>

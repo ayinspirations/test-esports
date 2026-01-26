@@ -10,7 +10,7 @@ const notifications = [
     title: 'Final Arena 2024',
     progress: 88,
     icon: <Zap className="w-3 h-3 md:w-3.5 md:h-3.5 text-black" />,
-    img: '/images/avatars/user-1.jpg' // Placeholders expected in /public
+    img: '/images/avatars/user-1.jpg' 
   },
   {
     id: 2,
@@ -32,9 +32,10 @@ const notifications = [
 
 interface HeroProps {
   onNavigate: (page: 'home' | 'services') => void;
+  scrollToSection?: (id: string) => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
+export const Hero: React.FC<HeroProps> = ({ onNavigate, scrollToSection }) => {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -46,7 +47,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
   }, []);
 
   if (!notifications || notifications.length === 0) {
-    return null; // Fallback or basic layout
+    return null;
   }
 
   const springConfig = {
@@ -191,20 +192,19 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                 transition={{ duration: 0.8, delay: 0.6 }}
                 className="flex items-center justify-center lg:justify-end gap-6 sm:gap-8 w-full"
               >
-                <a 
-                  href="#contact" 
+                <button 
+                  onClick={() => scrollToSection?.('contact')}
                   className="bg-emerald-400 hover:bg-emerald-300 text-slate-900 px-6 py-3.5 sm:px-10 sm:py-5 rounded-full font-black text-base sm:text-xl transition-all shadow-[0_0_50px_rgba(52,211,153,0.3)] hover:scale-105 active:scale-95 tracking-tighter"
                 >
                   Termin vereinbaren
-                </a>
-                <a 
-                  href="#services" 
-                  onClick={(e) => { e.preventDefault(); onNavigate('services'); }}
+                </button>
+                <button 
+                  onClick={() => onNavigate('services')}
                   className="group inline-flex items-center gap-2 text-white/90 hover:text-white font-bold text-sm sm:text-lg transition-all hover:translate-x-1 tracking-tighter"
                 >
                   Mehr erfahren
                   <ArrowRight className="w-3.5 h-3.5 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform" />
-                </a>
+                </button>
               </motion.div>
             </div>
           </div>
