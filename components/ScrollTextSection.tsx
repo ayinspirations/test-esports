@@ -41,7 +41,6 @@ const Word: React.FC<WordProps> = ({ children, progress, range }) => {
 export const ScrollTextSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   
-  // Track scroll progress of the section within the viewport
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start end", "start center"]
@@ -58,29 +57,27 @@ export const ScrollTextSection: React.FC = () => {
 
   return (
     <div className="w-full flex items-center justify-center p-0 md:p-4">
-      {/* Sektion auf exakt 100vh begrenzt */}
       <section 
         ref={sectionRef}
         className="w-full h-screen bg-white rounded-none md:rounded-[3.2rem] border-y md:border border-[#d1dbd2] shadow-[0_40px_100px_-20px_rgba(0,0,0,0.1)] overflow-hidden relative flex flex-col justify-between py-10 md:py-16 lg:py-20 px-6 md:px-16 lg:px-24"
       >
         
-        {/* Top Content: Rechtsbündig ausgerichtet */}
-        <div className="flex flex-col items-end text-right w-full">
+        {/* Top Content: Rechtsbündig im Apple-Look */}
+        <div className="flex flex-col items-end text-right w-full shrink-0">
           <BeautifulAppear className="flex flex-col items-end">
-            <div className="flex flex-row-reverse items-center gap-4 mb-4 md:mb-8">
-              <div className="w-8 h-8 md:w-12 md:h-12 bg-[#10b981] rounded-lg md:rounded-xl flex items-center justify-center rotate-12 shadow-xl shadow-emerald-500/20 shrink-0">
-                <span className="text-white text-[12px] md:text-[14px] font-black italic">!</span>
+            <div className="flex flex-row-reverse items-center gap-4 mb-5 md:mb-10">
+              <div className="w-10 h-10 md:w-14 md:h-14 bg-[#10b981] rounded-xl md:rounded-2xl flex items-center justify-center rotate-12 shadow-2xl shadow-emerald-500/20 shrink-0">
+                <span className="text-white text-base md:text-lg font-black italic">!</span>
               </div>
               <div className="flex flex-col items-end">
-                <span className="text-emerald-600 text-[8px] md:text-[10px] font-black tracking-[0.4em] uppercase">Status Quo</span>
-                <div className="h-0.5 w-6 md:w-8 bg-emerald-500/20 mt-1" />
+                <span className="text-emerald-600 text-[9px] md:text-[11px] font-black tracking-[0.4em] uppercase">Status Quo</span>
+                <div className="h-0.5 w-8 md:w-12 bg-emerald-500/20 mt-1.5" />
               </div>
             </div>
           </BeautifulAppear>
           
           <div className="max-w-4xl">
-            {/* Apple-Style Scroll Reveal Headline */}
-            <h2 className="text-[clamp(22px,4vh,64px)] font-black leading-[1] tracking-tighter mb-4 md:mb-8 flex flex-wrap justify-end">
+            <h2 className="text-[clamp(24px,4.5vh,72px)] font-black leading-[0.9] tracking-tighter mb-5 md:mb-10 flex flex-wrap justify-end">
               {words.map((word, i) => {
                 const start = i / words.length;
                 const end = (i + 1) / words.length;
@@ -93,44 +90,44 @@ export const ScrollTextSection: React.FC = () => {
             </h2>
             
             <BeautifulAppear delay={0.4}>
-              <p className="text-[clamp(13px,1.5vh,22px)] text-slate-500 font-medium leading-tight tracking-tight max-w-xl ml-auto">
-                Wir schaffen Erlebnisse, die Marken aktivieren, Zielgruppen begeistern und datenbasierte Ergebnisse liefern – durch die Kombination aus Gamification, Technik und Software.
+              <p className="text-[clamp(14px,1.6vh,24px)] text-slate-500 font-medium leading-tight tracking-tight max-w-xl ml-auto">
+                Marken aktivieren, Zielgruppen begeistern und datenbasierte Ergebnisse liefern – durch Gamification, Technik und Software.
               </p>
             </BeautifulAppear>
           </div>
         </div>
 
-        {/* Horizontal Card Grid (Mobile: Snap-To-Center Carousel) */}
-        <div className="flex lg:grid lg:grid-cols-4 gap-4 md:gap-6 items-end overflow-x-auto lg:overflow-visible pb-8 lg:pb-0 no-scrollbar mt-auto h-auto max-h-[42vh] md:max-h-[48vh] snap-x snap-mandatory px-4 -mx-6 md:px-0 md:mx-0">
+        {/* Bottom Cards: Horizontal Snap Carousel for Mobile */}
+        <div className="flex lg:grid lg:grid-cols-4 gap-5 md:gap-8 items-end overflow-x-auto lg:overflow-visible pb-10 lg:pb-0 no-scrollbar mt-auto h-auto max-h-[45vh] snap-x snap-mandatory px-4 -mx-6 md:px-0 md:mx-0">
           {[
-            { color: 'bg-slate-950', text: 'white', title: 'Marken Identität.', sub: 'Strategie', height: 'h-[32vh] md:h-[40vh] lg:h-[45vh]', content: 'Konzepte für einzigartige Marken.' },
-            { color: 'bg-slate-900', text: 'white', title: 'Wachstum.', sub: 'Growth', height: 'h-[25vh] md:h-[32vh] lg:h-[35vh]', img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=1200' },
-            { color: 'bg-slate-100', text: 'white', title: 'Kreativität.', sub: 'Creative', height: 'h-[35vh] md:h-[42vh] lg:h-[48vh]', img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&q=80&w=1200' },
-            { color: 'bg-[#f2f6f3]', text: 'slate-900', title: 'Dedicated Team.', sub: 'Powerful', height: 'h-[28vh] md:h-[35vh] lg:h-[38vh]', content: 'Wir sprechen Gaming.', team: true }
+            { color: 'bg-slate-950', text: 'white', title: 'Strategie.', sub: 'Design', height: 'h-[35vh] lg:h-[48vh]', content: 'Markenidentität im Fokus.' },
+            { color: 'bg-slate-900', text: 'white', title: 'Wachstum.', sub: 'Growth', height: 'h-[28vh] lg:h-[38vh]', img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=1200' },
+            { color: 'bg-slate-100', text: 'white', title: 'Event.', sub: 'Live', height: 'h-[38vh] lg:h-[52vh]', img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&q=80&w=1200' },
+            { color: 'bg-[#f2f6f3]', text: 'slate-900', title: 'Team.', sub: 'Expertise', height: 'h-[32vh] lg:h-[42vh]', content: 'Wir sprechen Gaming.', team: true }
           ].map((card, i) => (
             <motion.div 
               key={i}
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: i * 0.1 }}
-              className={`flex-shrink-0 w-[80%] md:w-[280px] lg:w-full ${card.height} ${card.color} rounded-[2rem] p-6 md:p-8 flex flex-col justify-between relative overflow-hidden border border-black/5 shadow-lg group snap-center`}
+              transition={{ duration: 0.8, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
+              className={`flex-shrink-0 w-[85%] md:w-[300px] lg:w-full ${card.height} ${card.color} rounded-[2.5rem] p-8 md:p-10 flex flex-col justify-between relative overflow-hidden border border-black/5 shadow-2xl group snap-center`}
             >
               {card.img && <img src={card.img} className="absolute inset-0 w-full h-full object-cover brightness-75 transition-transform duration-1000 group-hover:scale-105" />}
-              {card.img && <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />}
+              {card.img && <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60" />}
               
               <div className="relative z-10">
-                <div className={`px-2 py-1 w-fit rounded-full border border-black/5 bg-white/10 backdrop-blur text-[7px] md:text-[9px] font-black uppercase tracking-widest text-${card.text}/60`}>{card.sub}</div>
+                <div className={`px-3 py-1.5 w-fit rounded-full border border-black/5 bg-white/10 backdrop-blur-md text-[8px] md:text-[10px] font-black uppercase tracking-[0.2em] text-${card.text}/70`}>{card.sub}</div>
               </div>
               
               <div className="relative z-10">
-                <div className="w-1 h-1 bg-emerald-500 rounded-full mb-3" />
-                <h3 className={`text-${card.text} text-[clamp(16px,2vh,28px)] font-black tracking-tighter mb-1 md:mb-3 leading-[1.1]`}>{card.title}</h3>
-                {card.content && <p className={`text-${card.text}/40 text-[9px] md:text-xs font-medium line-clamp-1`}>{card.content}</p>}
+                <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full mb-4 shadow-lg shadow-emerald-500/50" />
+                <h3 className={`text-${card.text} text-[clamp(20px,2.5vh,32px)] font-black tracking-tighter mb-2 md:mb-4 leading-[1]`}>{card.title}</h3>
+                {card.content && <p className={`text-${card.text}/50 text-[10px] md:text-sm font-medium tracking-tight line-clamp-2`}>{card.content}</p>}
                 {card.team && (
-                  <div className="flex -space-x-2 mt-2">
+                  <div className="flex -space-x-3 mt-4">
                     {[1, 2, 3].map((j) => (
-                      <div key={j} className="w-6 h-6 md:w-10 md:h-10 rounded-full border border-[#f2f6f3] overflow-hidden shadow-lg"><img src={`https://i.pravatar.cc/150?u=${j}`} className="w-full h-full object-cover" /></div>
+                      <div key={j} className="w-8 h-8 md:w-12 md:h-12 rounded-full border-2 border-[#f2f6f3] overflow-hidden shadow-xl"><img src={`https://i.pravatar.cc/150?u=${j+10}`} className="w-full h-full object-cover" /></div>
                     ))}
                   </div>
                 )}
