@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -6,7 +5,7 @@ import { SocialProof } from './components/SocialProof';
 import { ProblemSolution } from './components/ProblemSolution';
 import { ScrollTextSection } from './components/ScrollTextSection';
 import { Competencies } from './components/Competencies';
-import { FloatingServices } from './components/FloatingServices';
+import { BestCases } from './components/BestCases';
 import { StickyScrollTransition } from './components/StickyScrollTransition';
 import { ContactForm } from './components/ContactForm';
 import { BlogSection } from './components/BlogSection';
@@ -14,26 +13,31 @@ import { Footer } from './components/Footer';
 import { ServicesDetail } from './components/ServicesDetail';
 
 export default function App() {
-  const [activePage, setActivePage] = useState<'home' | 'services'>(() => {
-    const hash = window.location.hash;
-    return hash === '#services' ? 'services' : 'home';
-  });
+  // Immer auf der Startseite beginnen wie gewünscht
+  const [activePage, setActivePage] = useState<'home' | 'services'>('home');
 
   const navigateTo = (page: 'home' | 'services') => {
     if (activePage === page) {
-      // If already on the page, scroll to top smoothly
+      // Wenn man bereits auf der Seite ist: Sanft nach oben scrollen
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
-      // If switching pages, jump to top instantly
+      // Wenn man die Seite wechselt: Sofort nach oben springen
       setActivePage(page);
       window.scrollTo(0, 0);
-      // Update hash without triggering reload
+      
+      // URL-Hash aktualisieren ohne Neuladen zu erzwingen
       const newHash = page === 'home' ? '#home' : '#services';
       window.history.pushState(null, '', newHash);
     }
   };
 
   useEffect(() => {
+    // Sicherstellen, dass beim ersten Laden die Startseite angezeigt wird und oben gestartet wird
+    if (window.location.hash !== '#home' && window.location.hash !== '') {
+      window.history.replaceState(null, '', '#home');
+    }
+    window.scrollTo(0, 0);
+
     const handleHashChange = () => {
       const hash = window.location.hash;
       if (hash === '#services' && activePage !== 'services') {
@@ -46,10 +50,6 @@ export default function App() {
     };
 
     window.addEventListener('hashchange', handleHashChange);
-    // Ensure we start at top on first load if no hash
-    if (!window.location.hash) {
-      window.scrollTo(0, 0);
-    }
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, [activePage]);
 
@@ -61,16 +61,29 @@ export default function App() {
       
       <main className="relative z-10 flex flex-col gap-0 pb-10">
         {activePage === 'home' ? (
-          <div className="flex flex-col gap-12 md:gap-24 lg:gap-32">
-            <Hero onNavigate={navigateTo} />
-            <SocialProof />
-            <ProblemSolution onNavigate={navigateTo} />
-            <Competencies onNavigate={navigateTo} />
-            <StickyScrollTransition onNavigate={navigateTo} />
-            <ScrollTextSection />
-            <FloatingServices onNavigate={navigateTo} />
-            <BlogSection onNavigate={navigateTo} />
-            <ContactForm />
+          <div className="flex flex-col">
+            {/* 
+                Speziell vergrößerter Abstand zwischen Hero und SocialProof 
+                Sowie zwischen SocialProof und ProblemSolution
+            */}
+            <div className="mb-32 md:mb-44 lg:mb-56">
+              <Hero onNavigate={navigateTo} />
+            </div>
+            
+            <div className="mb-32 md:mb-44 lg:mb-56">
+              <SocialProof />
+            </div>
+
+            {/* Ab hier der standardmäßige Sektionsabstand */}
+            <div className="flex flex-col gap-16 md:gap-20 lg:gap-24">
+              <ProblemSolution onNavigate={navigateTo} />
+              <Competencies onNavigate={navigateTo} />
+              <StickyScrollTransition onNavigate={navigateTo} />
+              <ScrollTextSection />
+              <BestCases />
+              <BlogSection onNavigate={navigateTo} />
+              <ContactForm />
+            </div>
           </div>
         ) : (
           <ServicesDetail onNavigate={navigateTo} />

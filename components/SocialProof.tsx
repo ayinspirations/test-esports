@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { motion } from 'framer-motion';
 
@@ -33,12 +32,8 @@ export const SocialProof: React.FC = () => {
         }
       `}</style>
 
-      {/* 
-          Headline Section
-          Increased bottom padding to create more "air" between the text and the logos,
-          matching the consistent section gap logic.
-      */}
-      <div className="pb-24 md:pb-32 lg:pb-40 px-6">
+      {/* Headline Section - Reduzierter Abstand nach unten für kompaktere Banner-Optik */}
+      <div className="pb-10 md:pb-14 lg:pb-16 px-6">
         <div className="max-w-5xl mx-auto text-center">
           <motion.h2 
             initial={{ opacity: 0, y: 30 }}
@@ -47,14 +42,14 @@ export const SocialProof: React.FC = () => {
             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
             className="text-3xl md:text-5xl lg:text-[56px] font-bold text-slate-900 leading-[1.1] tracking-tighter max-w-4xl mx-auto"
           >
-            Vertrauen von Unternehmen, Verbänden und Marken aus Industrie, Handel, Sport und Technologie.
+            brands we helped leveling up
           </motion.h2>
         </div>
       </div>
 
-      {/* Infinite Logo Band with increased vertical spacing */}
-      <div className="relative flex overflow-hidden group py-12 md:py-20">
-        <div className="animate-marquee-scroll flex items-center gap-20 md:gap-40 lg:gap-56 whitespace-nowrap min-w-max px-20">
+      {/* Infinite Logo Band */}
+      <div className="relative flex overflow-hidden group py-0">
+        <div className="animate-marquee-scroll flex items-center gap-20 md:gap-40 lg:gap-56 whitespace-nowrap min-w-max px-20 py-4">
           {marqueeLogos.map((logo, i) => (
             <div 
               key={`${logo.name}-${i}`} 

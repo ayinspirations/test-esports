@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -20,11 +19,28 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, activePage }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleNav = (e: React.MouseEvent, page: 'home' | 'services') => {
+  // Closes the mobile menu and executes navigation for app-controlled pages
+  const closeMenuAndNavigate = (e: React.MouseEvent, page: 'home' | 'services') => {
     e.preventDefault();
+    setIsOpen(false);
     onNavigate(page);
+  };
+
+  // Closes the mobile menu for standard anchor links (Insights, Contact)
+  const closeMenu = () => {
     setIsOpen(false);
   };
+
+  // Automatically close menu if viewport is resized to desktop width
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 768) {
+        setIsOpen(false);
+      }
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-[100] px-4 md:px-14 py-6 md:py-8 pointer-events-none">
@@ -38,7 +54,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, activePage }) => {
         <div className="flex items-center gap-3 shrink-0">
           <a 
             href="#home" 
-            onClick={(e) => handleNav(e, 'home')}
+            onClick={(e) => closeMenuAndNavigate(e, 'home')}
             className="text-lg md:text-2xl font-black tracking-tighter flex items-center gap-2.5 text-white group"
           >
             <div className="w-8 h-8 md:w-9 md:h-9 bg-emerald-500 rounded-lg rotate-12 flex items-center justify-center shadow-lg shadow-emerald-500/30 group-hover:rotate-0 transition-transform duration-500">
@@ -48,17 +64,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, activePage }) => {
           </a>
         </div>
 
+        {/* Desktop Navigation */}
         <div className="hidden md:flex items-center gap-14 px-8">
           <a 
             href="#home" 
-            onClick={(e) => handleNav(e, 'home')}
+            onClick={(e) => closeMenuAndNavigate(e, 'home')}
             className={`text-sm font-bold tracking-tighter transition-all duration-300 ${activePage === 'home' ? 'text-emerald-400' : 'text-white/90 hover:text-emerald-400'}`}
           >
             Startseite
           </a>
           <a 
             href="#services" 
-            onClick={(e) => handleNav(e, 'services')}
+            onClick={(e) => closeMenuAndNavigate(e, 'services')}
             className={`text-sm font-bold tracking-tighter transition-all duration-300 ${activePage === 'services' ? 'text-emerald-400' : 'text-white/90 hover:text-emerald-400'}`}
           >
             Leistungen
@@ -72,29 +89,67 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, activePage }) => {
           </a>
         </div>
 
-        <button className="md:hidden text-white p-1.5 rounded-full hover:bg-white/10 transition-colors" onClick={() => setIsOpen(!isOpen)}>
+        <button 
+          className="md:hidden text-white p-1.5 rounded-full hover:bg-white/10 transition-colors pointer-events-auto" 
+          onClick={() => setIsOpen(!isOpen)}
+          aria-label="Toggle Mobile Menu"
+        >
           {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </div>
 
+      {/* Mobile Menu Popup */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div 
-            initial={{ opacity: 0, y: -20, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -20, scale: 0.95 }}
-            className="md:hidden absolute top-24 left-4 right-4 glass rounded-[2rem] p-8 border-white/20 shadow-2xl bg-slate-950/95 backdrop-blur-3xl pointer-events-auto"
-          >
-            <div className="flex flex-col gap-8 text-lg font-bold text-white text-center">
-              <a href="#home" onClick={(e) => handleNav(e, 'home')} className="hover:text-emerald-400 transition-all tracking-tighter">Startseite</a>
-              <a href="#services" onClick={(e) => handleNav(e, 'services')} className="hover:text-emerald-400 transition-all tracking-tighter">Leistungen</a>
-              <a href="#blog" onClick={() => setIsOpen(false)} className="hover:text-emerald-400 transition-all tracking-tighter">Insights</a>
-              <div className="h-px bg-white/10 w-1/3 mx-auto" />
-              <a href="#contact" onClick={() => setIsOpen(false)} className="bg-emerald-400 text-slate-900 px-8 py-4 rounded-xl text-center font-bold tracking-tighter shadow-lg shadow-emerald-400/20">
-                Kontakt aufnehmen
-              </a>
-            </div>
-          </motion.div>
+          <>
+            {/* Backdrop to catch clicks outside the menu content */}
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={closeMenu}
+              className="md:hidden fixed inset-0 z-[-1] bg-black/40 backdrop-blur-sm pointer-events-auto"
+            />
+            
+            <motion.div 
+              initial={{ opacity: 0, y: -20, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -20, scale: 0.95 }}
+              className="md:hidden absolute top-24 left-4 right-4 glass rounded-[2rem] p-8 border-white/20 shadow-2xl bg-slate-950/95 backdrop-blur-3xl pointer-events-auto"
+            >
+              <div className="flex flex-col gap-8 text-lg font-bold text-white text-center">
+                <a 
+                  href="#home" 
+                  onClick={(e) => closeMenuAndNavigate(e, 'home')} 
+                  className={`transition-all tracking-tighter ${activePage === 'home' ? 'text-emerald-400' : 'hover:text-emerald-400'}`}
+                >
+                  Startseite
+                </a>
+                <a 
+                  href="#services" 
+                  onClick={(e) => closeMenuAndNavigate(e, 'services')} 
+                  className={`transition-all tracking-tighter ${activePage === 'services' ? 'text-emerald-400' : 'hover:text-emerald-400'}`}
+                >
+                  Leistungen
+                </a>
+                <a 
+                  href="#blog" 
+                  onClick={closeMenu} 
+                  className="hover:text-emerald-400 transition-all tracking-tighter"
+                >
+                  Insights
+                </a>
+                <div className="h-px bg-white/10 w-1/3 mx-auto" />
+                <a 
+                  href="#contact" 
+                  onClick={closeMenu} 
+                  className="bg-emerald-400 text-slate-900 px-8 py-4 rounded-xl text-center font-bold tracking-tighter shadow-lg shadow-emerald-400/20"
+                >
+                  Kontakt aufnehmen
+                </a>
+              </div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </nav>

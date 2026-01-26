@@ -1,49 +1,42 @@
-
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { WhyUs } from './WhyUs';
 import { UseCases } from './UseCases';
 
-// Define props for StickyScrollTransition component
 interface StickyScrollTransitionProps {
   onNavigate?: (page: 'home' | 'services') => void;
 }
 
 export const StickyScrollTransition: React.FC<StickyScrollTransitionProps> = ({ onNavigate }) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  
+  // Wir erhöhen die Scroll-Distanz auf 300vh, um den Sektionen mehr "Sitzfleisch" zu geben
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start end", "end start"]
+    offset: ["start start", "end end"]
   });
 
-  // Compressed the scroll timeline significantly to remove the "dead space" gap.
-  // The container height is reduced to 100vh so the transition happens quickly.
-  
-  // WhyUs (First Section)
-  const whyUsOpacity = useTransform(scrollYProgress, [0.1, 0.2, 0.4, 0.5], [0, 1, 1, 0]);
-  const whyUsY = useTransform(scrollYProgress, [0.4, 0.5], [0, -40]);
-  const whyUsScale = useTransform(scrollYProgress, [0.4, 0.5], [1, 0.98]);
+  // Timeline-Mapping für WhyUs:
+  // Startet sofort bei 1 (kein Fade-In mehr), bleibt bis 0.45 voll sichtbar, blendet dann aus.
+  const whyUsOpacity = useTransform(scrollYProgress, [0, 0.45, 0.55], [1, 1, 0]);
+  const whyUsScale = useTransform(scrollYProgress, [0.45, 0.55], [1, 0.95]);
+  const whyUsY = useTransform(scrollYProgress, [0.45, 0.55], [0, -50]);
 
-  // UseCases (Second Section)
-  // Reaches full visibility and final position at 0.85, 
-  // ensuring it's "set" right before the sticky container finishes at 1.0.
-  const useCasesOpacity = useTransform(scrollYProgress, [0.5, 0.65, 0.9, 1], [0, 1, 1, 0.8]);
-  const useCasesY = useTransform(scrollYProgress, [0.45, 0.65], [40, 0]);
+  // Timeline-Mapping für UseCases:
+  const useCasesOpacity = useTransform(scrollYProgress, [0.45, 0.6, 0.9, 1], [0, 1, 1, 0]);
+  const useCasesY = useTransform(scrollYProgress, [0.45, 0.6], [50, 0]);
 
   return (
-    <div ref={containerRef} className="relative h-[100vh]">
-      {/* 
-          Sticky container is centered and takes up a fixed viewport area.
-          The 'top' value and 'h-auto' ensure it doesn't force extra page length.
-      */}
-      <div className="sticky top-20 md:top-24 h-[60vh] md:h-[70vh] w-full flex items-center justify-center overflow-hidden">
+    <div ref={containerRef} className="relative h-[300vh] w-full bg-[#d1dbd2]">
+      {/* Der Sticky-Container füllt den gesamten Viewport aus */}
+      <div className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden px-6 md:px-14">
         
         {/* WhyUs Section */}
         <motion.div 
-          style={{ opacity: whyUsOpacity, y: whyUsY, scale: whyUsScale }}
-          className="absolute inset-0 flex items-center justify-center pointer-events-none"
+          style={{ opacity: whyUsOpacity, scale: whyUsScale, y: whyUsY }}
+          className="absolute inset-0 flex items-center justify-center w-full h-full"
         >
-          <div className="pointer-events-auto w-full">
+          <div className="w-full max-w-7xl">
             <WhyUs />
           </div>
         </motion.div>
@@ -51,9 +44,9 @@ export const StickyScrollTransition: React.FC<StickyScrollTransitionProps> = ({ 
         {/* UseCases Section */}
         <motion.div 
           style={{ opacity: useCasesOpacity, y: useCasesY }}
-          className="absolute inset-0 flex items-center justify-center pointer-events-none"
+          className="absolute inset-0 flex items-center justify-center w-full h-full"
         >
-          <div className="pointer-events-auto w-full">
+          <div className="w-full max-w-7xl">
             <UseCases />
           </div>
         </motion.div>

@@ -1,123 +1,54 @@
-
 import React from 'react';
-import { Check, ArrowRight } from 'lucide-react';
-import { motion, Variants } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 export const WhyUs: React.FC = () => {
-  const points = [
-    "Keine Konzepte ohne Umsetzung", 
-    "Technik, Software und Content aus einer Hand", 
-    "Tiefe Gaming- & Zielgruppenexpertise", 
-    "Skalierbar von klein bis groß", 
-    "Messbar statt Bauchgefühl"
-  ];
-
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.2,
-      }
-    }
-  };
-
-  const itemVariants: Variants = {
-    hidden: { opacity: 0, y: 20, filter: "blur(10px)" },
-    visible: { 
-      opacity: 1, 
-      y: 0, 
-      filter: "blur(0px)",
-      transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] as const }
-    }
-  };
-
   return (
-    <section className="w-full py-4 flex items-center">
-      <div className="max-w-7xl mx-auto px-6 w-full">
-        <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
+    <section className="w-full flex items-center justify-center py-10 md:py-0">
+      <div className="w-full max-w-6xl mx-auto">
+        <div className="flex flex-col items-start w-full">
+          {/* Label */}
+          <div className="text-emerald-600 font-black tracking-[0.4em] uppercase text-[clamp(10px,1vw,12px)] mb-6 md:mb-10">
+            Unser Versprechen
+          </div>
           
-          <motion.div 
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="text-left"
-          >
-            <motion.div variants={itemVariants} className="text-emerald-700 font-black tracking-[0.4em] uppercase text-[10px] mb-4">
-              Unser Versprechen
-            </motion.div>
-            
-            <motion.h2 variants={itemVariants} className="text-4xl md:text-5xl lg:text-[54px] font-black mb-8 tracking-tighter text-slate-900 leading-[1.05]">
-              Agenturdenken trifft auf <br className="hidden lg:block" /> Umsetzungsstärke.
-            </motion.h2>
-            
-            <div className="space-y-4 mb-10">
-              {points.map((point, i) => (
-                <motion.div 
-                  key={i} 
-                  variants={itemVariants}
-                  className="flex items-center gap-4 group"
-                >
-                  <div className="w-5 h-5 rounded-full bg-emerald-500/20 flex items-center justify-center group-hover:bg-emerald-500 transition-all duration-300">
-                    <Check className="w-3 h-3 text-emerald-800 group-hover:text-white" />
-                  </div>
-                  <span className="text-base md:text-lg text-slate-800 font-bold tracking-tight">
-                    {point}
-                  </span>
-                </motion.div>
-              ))}
+          {/* Main Headline - Noch massiver für Apple-Impact */}
+          <h2 className="text-[clamp(36px,6vw,90px)] font-black text-slate-950 tracking-tighter leading-[0.9] mb-12 md:mb-16 max-w-5xl">
+            Strategisches Agenturdenken trifft operative Umsetzung.
+          </h2>
+          
+          {/* Content Layout */}
+          <div className="grid md:grid-cols-12 gap-8 md:gap-16 items-start w-full">
+            {/* Lead Intro */}
+            <div className="md:col-span-5">
+              <p className="text-[clamp(20px,2.2vw,34px)] font-bold text-slate-900 leading-[1.1] tracking-tight">
+                Wir entwickeln keine Konzepte, die in Präsentationen enden, sondern realisiert werden. Strategie, Technik, Software und Content greifen nahtlos ineinander.
+              </p>
             </div>
-            
-            <motion.button 
-              variants={itemVariants}
-              whileHover={{ x: 5 }}
-              className="flex items-center gap-3 text-slate-900 font-black hover:text-emerald-700 transition-colors group tracking-tighter text-sm uppercase"
-            >
-              Unsere Geschichte lesen 
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </motion.button>
-          </motion.div>
 
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.95, filter: "blur(15px)" }}
-            whileInView={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] as const }}
-            className="grid grid-cols-2 gap-4 lg:gap-6"
-          >
-            <div className="space-y-4 lg:space-y-6">
-              <div className="h-56 md:h-64 rounded-[2rem] overflow-hidden shadow-2xl border border-white/20">
-                <img 
-                  src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&q=80&w=1000" 
-                  className="w-full h-full object-cover hover:scale-110 transition-transform duration-1000" 
-                  alt="Esports Gaming" 
-                />
-              </div>
-              <div className="h-32 rounded-[2rem] overflow-hidden bg-emerald-500 flex items-center justify-center p-6 text-center text-white shadow-2xl">
-                <span className="text-lg md:text-xl font-black tracking-tighter leading-none uppercase">
-                  100% <br /> Praxisnah.
-                </span>
-              </div>
-            </div>
-            
-            <div className="pt-8 space-y-4 lg:space-y-6">
-              <div className="h-32 rounded-[2rem] overflow-hidden bg-slate-900 flex items-center justify-center p-6 text-center text-white shadow-2xl">
-                <span className="text-lg md:text-xl font-black tracking-tighter leading-none uppercase">
-                  Scalable.
-                </span>
-              </div>
-              <div className="h-56 md:h-64 rounded-[2rem] overflow-hidden shadow-2xl border border-white/20">
-                <img 
-                  src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=1000" 
-                  className="w-full h-full object-cover hover:scale-110 transition-transform duration-1000" 
-                  alt="Esports Arena" 
-                />
+            {/* Detailed Body Text */}
+            <div className="md:col-span-7 flex flex-col gap-6 md:gap-8">
+              <p className="text-[clamp(16px,1.1vw,20px)] text-slate-600 font-medium leading-[1.5] tracking-tight">
+                Unsere Erfahrung reicht von Marken- und Unternehmenskommunikation über Events und Aktivierungen bis hin zu digitalen Formaten. Tiefes Zielgruppenverständnis stellt sicher, dass Maßnahmen relevant sind.
+              </p>
+              <p className="text-[clamp(16px,1.1vw,20px)] text-slate-600 font-medium leading-[1.5] tracking-tight">
+                Die Umsetzung ist skalierbar, vom kompakten Format bis zur groß angelegten Aktivierung. Entscheidungen basieren auf messbaren Ergebnissen, nicht auf Bauchgefühl.
+              </p>
+              
+              {/* CTA - Klar abgegrenzt und gut sichtbar */}
+              <div className="pt-6 md:pt-10 border-t border-slate-900/10 mt-4">
+                <motion.button 
+                  whileHover={{ x: 8 }}
+                  className="flex items-center gap-4 text-emerald-600 font-black tracking-tighter text-xl uppercase group transition-colors"
+                >
+                  <span>Unsere Geschichte lesen</span>
+                  <div className="w-10 h-10 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-600 group-hover:bg-emerald-500 group-hover:text-white transition-all">
+                    <ArrowRight className="w-5 h-5" />
+                  </div>
+                </motion.button>
               </div>
             </div>
-          </motion.div>
-          
+          </div>
         </div>
       </div>
     </section>

@@ -1,140 +1,145 @@
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 
-import React from 'react';
-import { motion } from 'framer-motion';
+interface BeautifulAppearProps {
+  children: React.ReactNode;
+  delay?: number;
+  className?: string;
+}
 
-const BeautifulAppear = ({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) => {
+const BeautifulAppear: React.FC<BeautifulAppearProps> = ({ children, delay = 0, className = "" }) => {
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
+      viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.8, delay, ease: [0.16, 1, 0.3, 1] }}
+      className={className}
     >
       {children}
     </motion.div>
   );
 };
 
-export const ScrollTextSection: React.FC = () => {
+interface WordProps {
+  children: string;
+  progress: any;
+  range: [number, number];
+}
+
+const Word: React.FC<WordProps> = ({ children, progress, range }) => {
+  const opacity = useTransform(progress, range, [0.2, 1]);
   return (
-    <div className="w-full flex items-center justify-center p-2 md:p-3 lg:p-4">
-      <section className="w-full bg-white rounded-[2.5rem] md:rounded-[3.2rem] border border-[#d1dbd2] shadow-[0_40px_100px_-20px_rgba(0,0,0,0.1)] overflow-hidden relative p-8 md:p-16 lg:p-24">
+    <span className="relative inline-block mr-[0.25em]">
+      <motion.span style={{ opacity }} className="text-slate-900">
+        {children}
+      </motion.span>
+    </span>
+  );
+};
+
+export const ScrollTextSection: React.FC = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  
+  // Track scroll progress of the section within the viewport
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "start center"]
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001
+  });
+
+  const headline = "Wir entwickeln Markenaktivierungen für Unternehmen, die mehr wollen als Aufmerksamkeit.";
+  const words = headline.split(" ");
+
+  return (
+    <div className="w-full flex items-center justify-center p-0 md:p-4">
+      {/* Sektion auf exakt 100vh begrenzt */}
+      <section 
+        ref={sectionRef}
+        className="w-full h-screen bg-white rounded-none md:rounded-[3.2rem] border-y md:border border-[#d1dbd2] shadow-[0_40px_100px_-20px_rgba(0,0,0,0.1)] overflow-hidden relative flex flex-col justify-between py-10 md:py-16 lg:py-20 px-6 md:px-16 lg:px-24"
+      >
         
-        {/* Header Section */}
-        <div className="flex flex-col lg:flex-row mb-24 lg:mb-36">
-          <div className="w-full lg:w-1/2 flex items-start justify-start pb-10 lg:pb-0">
-             <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-[#10b981] rounded-xl flex items-center justify-center rotate-12 shadow-xl shadow-emerald-500/20">
-                  <span className="text-white text-[14px] font-black italic">!</span>
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-emerald-600 text-[10px] font-black tracking-[0.4em] uppercase">Status Quo</span>
-                  <div className="h-0.5 w-8 bg-emerald-500/20 mt-1" />
-                </div>
-             </div>
-          </div>
+        {/* Top Content: Rechtsbündig ausgerichtet */}
+        <div className="flex flex-col items-end text-right w-full">
+          <BeautifulAppear className="flex flex-col items-end">
+            <div className="flex flex-row-reverse items-center gap-4 mb-4 md:mb-8">
+              <div className="w-8 h-8 md:w-12 md:h-12 bg-[#10b981] rounded-lg md:rounded-xl flex items-center justify-center rotate-12 shadow-xl shadow-emerald-500/20 shrink-0">
+                <span className="text-white text-[12px] md:text-[14px] font-black italic">!</span>
+              </div>
+              <div className="flex flex-col items-end">
+                <span className="text-emerald-600 text-[8px] md:text-[10px] font-black tracking-[0.4em] uppercase">Status Quo</span>
+                <div className="h-0.5 w-6 md:w-8 bg-emerald-500/20 mt-1" />
+              </div>
+            </div>
+          </BeautifulAppear>
           
-          <div className="w-full lg:w-1/2">
-            <BeautifulAppear>
-              <h2 className="text-4xl md:text-7xl lg:text-8xl font-black leading-[0.9] tracking-tighter text-slate-900 mb-12">
-                eSports Agency – <span className="text-slate-400">ist die Agentur für mutige</span> Markenaktivierung.
-              </h2>
-              <p className="text-xl md:text-2xl lg:text-3xl text-slate-500 font-medium leading-tight tracking-tight max-w-2xl">
+          <div className="max-w-4xl">
+            {/* Apple-Style Scroll Reveal Headline */}
+            <h2 className="text-[clamp(22px,4vh,64px)] font-black leading-[1] tracking-tighter mb-4 md:mb-8 flex flex-wrap justify-end">
+              {words.map((word, i) => {
+                const start = i / words.length;
+                const end = (i + 1) / words.length;
+                return (
+                  <Word key={i} progress={smoothProgress} range={[start, end]}>
+                    {word}
+                  </Word>
+                );
+              })}
+            </h2>
+            
+            <BeautifulAppear delay={0.4}>
+              <p className="text-[clamp(13px,1.5vh,22px)] text-slate-500 font-medium leading-tight tracking-tight max-w-xl ml-auto">
                 Wir schaffen Erlebnisse, die Marken aktivieren, Zielgruppen begeistern und datenbasierte Ergebnisse liefern – durch die Kombination aus Gamification, Technik und Software.
               </p>
             </BeautifulAppear>
           </div>
         </div>
 
-        {/* Staggered Feature Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-end">
-          
-          <motion.div 
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="h-[550px] lg:h-[700px] bg-slate-950 rounded-[2.5rem] p-10 flex flex-col justify-between relative overflow-hidden group border border-white/5"
-          >
-            <div className="px-4 py-2 w-fit rounded-full border border-white/10 bg-white/5 backdrop-blur text-[10px] font-black uppercase tracking-widest text-white/60">Strategie</div>
-            <div className="relative z-10">
-              <div className="w-2 h-2 bg-emerald-500 rounded-full mb-6 animate-pulse" />
-              <h3 className="text-white text-3xl lg:text-4xl font-black tracking-tighter mb-4 leading-none">Strategien für Marken-Identität.</h3>
-              <p className="text-white/40 text-sm lg:text-base font-medium">Konzepte, die einzigartige Marken stärken und ihre Präsenz definieren.</p>
-            </div>
-          </motion.div>
-
-          <motion.div 
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="h-[450px] lg:h-[550px] bg-slate-900 rounded-[2.5rem] relative overflow-hidden group"
-          >
-            <img 
-              src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=1200" 
-              className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 brightness-75 grayscale-[0.2]"
-              alt="Growth"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/20 to-transparent" />
-            <div className="absolute top-8 left-8">
-               <div className="px-4 py-2 rounded-full border border-white/20 bg-black/40 backdrop-blur text-[10px] font-black uppercase tracking-widest text-white/90">Growth</div>
-            </div>
-            <div className="absolute bottom-10 left-10 right-10">
-              <div className="w-2 h-2 bg-emerald-400 rounded-full mb-4" />
-              <h3 className="text-white text-3xl font-black tracking-tighter mb-2 leading-none">Messbares <br /> Wachstum.</h3>
-            </div>
-          </motion.div>
-
-          <motion.div 
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.1 }}
-            className="h-[600px] lg:h-[750px] bg-slate-100 rounded-[2.5rem] relative overflow-hidden group"
-          >
-            <img 
-              src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&q=80&w=1200" 
-              className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
-              alt="Creative"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
-            <div className="absolute top-8 left-8">
-               <div className="px-4 py-2 rounded-full border border-white/20 bg-black/40 backdrop-blur text-[10px] font-black uppercase tracking-widest text-white/90">Creative</div>
-            </div>
-            <div className="absolute bottom-10 left-10 right-10">
-              <div className="w-2 h-2 bg-emerald-400 rounded-full mb-6" />
-              <h3 className="text-white text-4xl font-black tracking-tighter mb-4 leading-none">Kreative <br /> Prozesse.</h3>
-            </div>
-          </motion.div>
-
-          <motion.div 
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="h-[480px] lg:h-[580px] bg-[#f2f6f3] rounded-[2.5rem] p-10 flex flex-col justify-between relative overflow-hidden group border border-slate-300/30 shadow-sm"
-          >
-            <div className="px-4 py-2 w-fit rounded-full border border-slate-400/20 bg-white/50 backdrop-blur text-[10px] font-black uppercase tracking-widest text-slate-500">Powerfull</div>
-            <div>
-              <div className="w-2 h-2 bg-emerald-500 rounded-full mb-4" />
-              <h3 className="text-slate-900 text-3xl font-black tracking-tighter mb-4 leading-none">A dedicated team <br /> behind success.</h3>
-              <p className="text-slate-500 text-sm lg:text-base font-medium mb-8">Wir sprechen die Sprache der Gamer und verstehen ihre Kultur.</p>
-              <div className="flex -space-x-4">
-                {[1, 2, 3].map((i) => (
-                  <div key={i} className="w-12 h-12 rounded-full border-4 border-[#f2f6f3] overflow-hidden shadow-lg transition-transform hover:scale-110 hover:z-20">
-                    <img src={`https://i.pravatar.cc/150?u=target${i}`} alt="Target" className="w-full h-full object-cover" />
-                  </div>
-                ))}
-                <div className="w-12 h-12 rounded-full border-4 border-[#f2f6f3] bg-emerald-500 flex items-center justify-center text-white text-[10px] font-black shadow-lg">
-                  +1k
-                </div>
+        {/* Horizontal Card Grid (Mobile: Snap-To-Center Carousel) */}
+        <div className="flex lg:grid lg:grid-cols-4 gap-4 md:gap-6 items-end overflow-x-auto lg:overflow-visible pb-8 lg:pb-0 no-scrollbar mt-auto h-auto max-h-[42vh] md:max-h-[48vh] snap-x snap-mandatory px-4 -mx-6 md:px-0 md:mx-0">
+          {[
+            { color: 'bg-slate-950', text: 'white', title: 'Marken Identität.', sub: 'Strategie', height: 'h-[32vh] md:h-[40vh] lg:h-[45vh]', content: 'Konzepte für einzigartige Marken.' },
+            { color: 'bg-slate-900', text: 'white', title: 'Wachstum.', sub: 'Growth', height: 'h-[25vh] md:h-[32vh] lg:h-[35vh]', img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=1200' },
+            { color: 'bg-slate-100', text: 'white', title: 'Kreativität.', sub: 'Creative', height: 'h-[35vh] md:h-[42vh] lg:h-[48vh]', img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&q=80&w=1200' },
+            { color: 'bg-[#f2f6f3]', text: 'slate-900', title: 'Dedicated Team.', sub: 'Powerful', height: 'h-[28vh] md:h-[35vh] lg:h-[38vh]', content: 'Wir sprechen Gaming.', team: true }
+          ].map((card, i) => (
+            <motion.div 
+              key={i}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: i * 0.1 }}
+              className={`flex-shrink-0 w-[80%] md:w-[280px] lg:w-full ${card.height} ${card.color} rounded-[2rem] p-6 md:p-8 flex flex-col justify-between relative overflow-hidden border border-black/5 shadow-lg group snap-center`}
+            >
+              {card.img && <img src={card.img} className="absolute inset-0 w-full h-full object-cover brightness-75 transition-transform duration-1000 group-hover:scale-105" />}
+              {card.img && <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />}
+              
+              <div className="relative z-10">
+                <div className={`px-2 py-1 w-fit rounded-full border border-black/5 bg-white/10 backdrop-blur text-[7px] md:text-[9px] font-black uppercase tracking-widest text-${card.text}/60`}>{card.sub}</div>
               </div>
-            </div>
-          </motion.div>
-
+              
+              <div className="relative z-10">
+                <div className="w-1 h-1 bg-emerald-500 rounded-full mb-3" />
+                <h3 className={`text-${card.text} text-[clamp(16px,2vh,28px)] font-black tracking-tighter mb-1 md:mb-3 leading-[1.1]`}>{card.title}</h3>
+                {card.content && <p className={`text-${card.text}/40 text-[9px] md:text-xs font-medium line-clamp-1`}>{card.content}</p>}
+                {card.team && (
+                  <div className="flex -space-x-2 mt-2">
+                    {[1, 2, 3].map((j) => (
+                      <div key={j} className="w-6 h-6 md:w-10 md:h-10 rounded-full border border-[#f2f6f3] overflow-hidden shadow-lg"><img src={`https://i.pravatar.cc/150?u=${j}`} className="w-full h-full object-cover" /></div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </motion.div>
+          ))}
         </div>
       </section>
+      <style>{`.no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }`}</style>
     </div>
   );
 };
